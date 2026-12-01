@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍷</text></svg>">
+    <title>WineMatch | Descubra o Vinho Perfeito para sua Refeição</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="WineMatch - Ajudamos você a encontrar a harmonização de vinho ideal para qualquer prato ou ocasião com inteligência e elegância.">
+    <meta name="keywords" content="WineMatch, harmonização de vinhos, vinho e comida, escolher vinho, sommelier digital, picanha e vinho">
+    <meta name="author" content="WineMatch">
+    <meta property="og:title" content="WineMatch | Encontre o Vinho Perfeito">
+    <meta property="og:description" content="Experimente o WineMatch e encontre a combinação ideal de vinho para a sua refeição em segundos.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Modal de confirmação de idade -->
+    <div id="age-modal" class="age-modal-overlay" role="dialog" aria-modal="true">
+        <div class="age-modal-card">
+            <div class="age-modal-logo">
+                <i class="fa-solid fa-wine-glass-alt"></i>
+                <h2>WineMatch</h2>
+            </div>
+            <h3>Verificação de Maioridade</h3>
+            <p>Este site contém conteúdo sobre bebidas alcoólicas e é destinado apenas a maiores de idade.</p>
+            <p class="age-question">Você tem 18 anos ou mais?</p>
+            
+            <div class="age-modal-buttons">
+                <button id="btn-age-yes" class="btn-gold" type="button">Sim, sou maior de 18 anos</button>
+                <button id="btn-age-no" class="btn-outline" type="button">Não</button>
+            </div>
+            
+            <p class="age-lgpd-warning">
+                <i class="fa-solid fa-shield-halved"></i>
+                <strong>Aviso de LGPD:</strong> Coletamos cookies necessários para salvar sua preferência de idade de acordo com nossa Política de Privacidade.
+            </p>
+        </div>
+    </div>
+
+    <!-- Barra de navegação principal -->
+    <header id="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="#hero-section">
+                    <i class="fa-solid fa-wine-glass-alt"></i>
+                    <span>WineMatch</span>
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="#hero-section">Início</a>
+                <a href="#how-it-works">Como Funciona</a>
+            </nav>
+            <div class="header-actions">
+                <!-- Botão de login desativado por enquanto:
+                <button id="btn-open-login" class="btn-login-trigger" type="button">
+                    <i class="fa-regular fa-user"></i> Entrar
+                </button>
+                -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Gaveta lateral de login 
+    <div id="login-drawer" class="login-drawer-overlay" role="dialog" aria-modal="true">
+        <div class="login-drawer-content">
+            <div class="drawer-header">
+                <h3>Crie ou acesse sua conta</h3>
+                <button id="btn-close-login" class="btn-close" aria-label="Fechar Login" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="drawer-body">
+                <p class="drawer-subtitle">Acesse para salvar suas harmonizações favoritas e receber dicas personalizadas.</p>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="seuemail@exemplo.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Senha</label>
+                        <div class="input-icon-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="login-remember" checked>
+                            <span class="checkmark"></span>
+                            Lembrar senha
+                        </label>
+                        <a href="#" class="forgot-password">Esqueci minha senha</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-gold btn-full">Entrar</button>
+                </form>
+                
+                <div class="divider"><span>Ou entre com</span></div>
+
+                <button id="btn-google-login" class="btn-google" type="button">
+                    <i class="fa-brands fa-google"></i> Google
+                </button>
+
+                <div class="divider"><span>Não tenho conta</span></div>
+                
+                <button id="btn-register" class="btn-outline btn-full" type="button">Cadastre-se</button>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Seção hero -->
+    <section id="hero-section" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content-wrapper">
+                <h1 class="hero-title">Descubra o vinho perfeito para sua refeição</h1>
+                <p class="hero-subtitle">Diga o que vai servir à mesa e receba a sugestão de vinho, com dicas de serviço, faixa de preço e uma playlist para acompanhar.</p>
+                
+                <!-- Barra de Busca -->
+                <div class="search-box-wrapper">
+                    <div class="search-input-column">
+                        <!-- Miniatura da imagem anexada -->
+                        <div id="attached-image-preview" class="attached-image-box hidden">
+                            <img id="attached-image-thumb" src="" alt="Imagem anexada">
+                            <span>Imagem anexada</span>
+                            <button type="button" id="btn-remove-image" aria-label="Remover imagem" title="Remover imagem">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="search-bar">
+                            <i class="fa-solid fa-utensils search-icon"></i>
+                            <input type="text" id="food-input" maxlength="120" aria-label="Prato ou vinho" placeholder="Digite um prato ou um vinho. Ex: risoto de cogumelos, Malbec">
+                            <button id="btn-scan-label" class="btn-scan" title="Fotografar vinho ou prato" aria-label="Fotografar vinho ou prato" type="button">
+                                <i class="fa-solid fa-camera"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button id="sommelier-btn" class="btn-gold btn-search" type="button">
+                        Buscar Harmonização
+                    </button>
+                </div>
+                <div class="hero-chips">
+                    <span class="hero-chips-label">Sem ideia do que servir? Experimente:</span>
+                    <button type="button" class="chip-prato">Picanha na brasa</button>
+                    <button type="button" class="chip-prato">Risoto de cogumelos</button>
+                    <button type="button" class="chip-prato">Salmão grelhado</button>
+                    <button type="button" class="chip-prato">Massa à bolonhesa</button>
+                    <button type="button" class="chip-prato">Tábua de queijos</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de resultados -->
+    <section id="results-section" class="results-area">
+        <div class="container">
+            <!-- Loading com Spinner -->
+            <div id="sommelier-loading" class="sommelier-loading" aria-live="polite" style="display: none;">
+                <div class="spinner"></div>
+                <h2 id="sommelier-loading-title">Escolhendo o vinho para o seu prato...</h2>
+                <p>Isso leva só alguns segundos</p>
+            </div>
+
+            <!-- Resultado do caminho inverso: pratos para o vinho escaneado -->
+            <div id="wine-foods-result" class="wm-result-container" style="display: none;">
+                <div class="wm-result-header">
+                    <span class="wm-badge">Pratos que combinam</span>
+                    <h3 id="wf-vinho" class="wm-wine-title">-</h3>
+                </div>
+
+                <div class="wm-result-grid">
+                    <div class="wm-card wm-card-full">
+                        <div class="wm-card-icon"><i class="fa-solid fa-wine-glass"></i></div>
+                        <div class="wm-card-content">
+                            <h4>Perfil do vinho</h4>
+                            <p id="wf-perfil">-</p>
+                        </div>
+                    </div>
+
+                    <div class="wm-card wm-card-full">
+                        <div class="wm-card-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                        <div class="wm-card-content">
+                            <h4>Temperatura Ideal</h4>
+                            <p id="wf-temperatura" class="wm-highlight-text">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="wf-lista" class="wm-result-grid"></div>
+            </div>
+
+            <!-- Card de Resultado Interativo WineMatch -->
+            <div id="sommelier-result" class="wm-result-container" style="display: none;">
+                <div class="wm-result-header">
+                    <span class="wm-badge">Harmonização Recomendada</span>
+                    <h3 id="res-vinho" class="wm-wine-title">-</h3>
+                </div>
+
+                <div class="wm-result-grid">
+                    <!-- Card Completo: Motivo da Harmonização -->
+                    <div class="wm-card wm-card-full">
+                        <div class="wm-card-icon"><i class="fa-solid fa-utensils"></i></div>
+                        <div class="wm-card-content">
+                            <h4>Por que combina?</h4>
+                            <p id="res-harmonizacao">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Metade: Temperatura -->
+                    <div class="wm-card">
+                        <div class="wm-card-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                        <div class="wm-card-content">
+                            <h4>Temperatura Ideal</h4>
+                            <p id="res-temperatura" class="wm-highlight-text">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Metade: Dica de Ocasião -->
+                    <div class="wm-card">
+                        <div class="wm-card-icon"><i class="fa-solid fa-compass"></i></div>
+                        <div class="wm-card-content">
+                            <h4>Ocasião & Ambiente</h4>
+                            <p id="res-dica">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ações Interativas -->
+                <div class="wm-actions">
+                    <button id="btn-copy-result" class="wm-btn-secondary" type="button">
+                        <i class="fa-solid fa-copy"></i> Copiar Recomendação
+                    </button>
+                    <button id="btn-open-details" class="btn-gold" type="button">
+                        <i class="fa-solid fa-circle-info"></i> Ver Detalhes, Preços e Playlist
+                    </button>
+                </div>
+
+                <!-- Alternativas ao vinho sugerido -->
+                <div class="wm-others">
+                    <button id="btn-other-wines" class="wm-btn-secondary wm-others-btn" type="button" aria-expanded="false" aria-controls="other-wines-list">
+                        <i class="fa-solid fa-wine-bottle"></i> <span id="btn-other-wines-label">Outros vinhos que combinam</span>
+                    </button>
+                    <div id="other-wines-list" class="wm-result-grid wm-others-list" hidden></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção como funciona -->
+    <section id="how-it-works" class="info-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="info-title">Como Funciona</h2>
+            </div>
+            
+            <div class="info-steps-container">
+                <!-- Passo 1 -->
+                <div class="step-card">
+                    <div class="step-icon-wrapper">
+                        <i class="fa-solid fa-utensils"></i>
+                        <span class="step-number">1</span>
+                    </div>
+                    <h3>Você informa o prato ou o vinho</h3>
+                    <p>Digite a refeição que você planeja servir ou fotografe o rótulo do vinho ou o prato.</p>
+                </div>
+                
+                <div class="step-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                
+                <!-- Passo 2 -->
+                <div class="step-card">
+                    <div class="step-icon-wrapper">
+                        <i class="fa-solid fa-brain"></i>
+                        <span class="step-number">2</span>
+                    </div>
+                    <h3>A IA analisa o prato</h3>
+                    <p>Ela considera ingredientes, preparo e intensidade dos sabores para escolher um vinho que equilibre com a refeição.</p>
+                </div>
+                
+                <div class="step-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+                
+                <!-- Passo 3 -->
+                <div class="step-card">
+                    <div class="step-icon-wrapper">
+                        <i class="fa-solid fa-glass-cheers"></i>
+                        <span class="step-number">3</span>
+                    </div>
+                    <h3>Pronto para brindar</h3>
+                    <p>Veja o vinho sugerido, como servir, quanto costuma custar e uma playlist para o clima da refeição.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de câmera -->
+    <div id="scanner-modal" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="scanner-card">
+            <button id="btn-close-scanner" class="btn-close modal-close-btn" aria-label="Fechar Câmera" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3>Aponte o vinho ou o prato desejado</h3>
+            <p>Tire uma foto ou escolha uma imagem da galeria para anexar à sua busca.</p>
+            
+            <div class="scanner-viewport">
+                <video id="scanner-video" class="scanner-video hidden" autoplay playsinline muted></video>
+                <img id="scanner-preview" class="scanner-preview hidden" alt="Foto capturada">
+                <div id="scanner-placeholder" class="scanner-video-sim">
+                    <i class="fa-solid fa-wine-bottle scanner-bottle-icon"></i>
+                </div>
+                <canvas id="scanner-canvas" hidden></canvas>
+                <div class="scanner-corners"></div>
+            </div>
+
+            <div id="scanner-actions" class="scanner-actions">
+                <button id="btn-trigger-scan" class="btn-gold" type="button">
+                    <i class="fa-solid fa-camera"></i> Tirar foto
+                </button>
+                <button id="btn-scan-gallery" class="btn-outline" type="button">
+                    <i class="fa-solid fa-image"></i> Escolher da galeria
+                </button>
+            </div>
+            <input id="scanner-file" type="file" accept="image/*" hidden>
+        </div>
+    </div>
+
+    <!-- Modal de detalhes -->
+    <div id="details-modal" class="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <button id="btn-close-details" class="btn-close modal-close-btn" aria-label="Fechar Detalhes" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-grid">
+                <!-- Lateral Esquerda -->
+                <div class="modal-wine-info">
+                    <div class="modal-wine-badge" id="modal-wine-tier">Seleção Especial</div>
+                    <i id="modal-icon" class="fa-solid fa-wine-bottle modal-wine-placeholder-icon"></i>
+                    <h3 id="modal-wine-name">Vinho Sugerido</h3>
+                    <div id="modal-wine-sub" class="modal-wine-sub" hidden></div>
+                    <div class="modal-wine-price-display"><span id="modal-price-label">Preço médio estimado:</span> <strong id="modal-wine-price">R$ 120,00</strong></div>
+                </div>
+                
+                <!-- Conteúdo Direito: Abas -->
+                <div class="modal-wine-tabs">
+                    <div class="tabs-header">
+                        <button class="tab-btn" data-tab="recipe" type="button" hidden>Receita</button>
+                        <button class="tab-btn active" data-tab="service" type="button">Dicas de Serviço</button>
+                        <button class="tab-btn" data-tab="comparison" type="button">Comparação de Preços</button>
+                    </div>
+                    
+                    <div class="tabs-content">
+                        <!-- Aba Receita (só aparece quando se abre os detalhes de um prato) -->
+                        <div class="tab-pane" id="tab-recipe">
+                            <p class="recipe-desc" id="modal-recipe-desc"></p>
+                            <div class="recipe-meta" id="modal-recipe-meta"></div>
+
+                            <div class="recipe-block">
+                                <h5>Ingredientes</h5>
+                                <ul class="recipe-ingredients" id="modal-recipe-ingredients"></ul>
+                            </div>
+
+                            <div class="recipe-block">
+                                <h5>Modo de preparo</h5>
+                                <ol class="recipe-steps" id="modal-recipe-steps"></ol>
+                            </div>
+                        </div>
+
+                        <!-- Aba 1: Dicas de Serviço e Playlist -->
+                        <div class="tab-pane active" id="tab-service">
+                            <div class="service-tips-grid">
+                                <div class="tip-item">
+                                    <i class="fa-solid fa-temperature-half"></i>
+                                    <div>
+                                        <h5>Temperatura Ideal</h5>
+                                        <p id="modal-wine-temp">16°C a 18°C</p>
+                                    </div>
+                                </div>
+                                <div class="tip-item">
+                                    <i class="fa-solid fa-hourglass-half"></i>
+                                    <div>
+                                        <h5>Tempo de Aeração</h5>
+                                        <p id="modal-wine-aeration">30 minutos</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="spotify-playlist-wrapper">
+                                <h5><i class="fa-brands fa-spotify"></i> <span id="modal-playlist-title">Playlist WineMatch</span></h5>
+                                <p id="modal-playlist-desc">Uma trilha para acompanhar a refeição.</p>
+                                <a id="modal-playlist-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="btn-spotify">
+                                    <i class="fa-solid fa-play"></i> Ouvir no Spotify
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Aba 2: Comparação de Preços -->
+                        <div class="tab-pane" id="tab-comparison">
+                            <h5 id="modal-prices-title">Hub de Comparação de Preços</h5>
+                            <p class="comparison-intro">Valores aproximados. Confira o preço final direto na loja.</p>
+                            
+                            <div class="price-comparison-list" id="modal-prices-list">
+                                <!-- Preenchido dinamicamente pela IA -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-left">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-wine-glass-alt"></i>
+                    <span>WineMatch</span>
+                </div>
+                <p>© 2026 WineMatch. Todos os direitos reservados. Aprecie com moderação.</p>
+                <p class="footer-legal-mention">A venda de bebidas alcoólicas é proibida para menores de 18 anos. Beba de forma responsável.</p>
+            </div>
+            <div class="footer-middle">
+                <h4>Links Úteis</h4>
+                <div class="footer-links-grid">
+                    <a href="sobre.html" target="_blank" rel="noopener noreferrer">Sobre nós</a>
+                    <!--<a href="#">Termos de uso</a>-->
+                    <a href="https://www.gov.br/mds/pt-br/acesso-a-informacao/governanca/integridade/campanhas/lgpd" target="_blank" rel="noopener noreferrer">Privacidade (LGPD)</a>
+                    <a href="https://wa.me/+5511963339981" target="_blank" rel="noopener noreferrer">Contato</a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <h4>Siga-nos</h4>
+                <div class="footer-socials">
+                    <a href="https://www.instagram.com/giann.cda" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/gian.cda" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.youtube.com/@Kmundongofrito" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube"></i> </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Externo -->
+    <script src="script.js"></script>
+</body>
+</html>
